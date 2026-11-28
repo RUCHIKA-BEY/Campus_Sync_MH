@@ -17,12 +17,19 @@
   --color-mauve-strong: #d6c7c2; /* stronger borders */
   --color-peach: #fff1e8;        /* warm highlight surface */
   --color-blush: #e9c7b6;        /* avatar / accents */
+  --color-surface: #ffffff;      /* cards, menus, dialogs */
+  --color-scrim: rgb(74 46 53 / 0.3); /* behind dialogs */
 
   /* Text & brand */
   --color-plum: #4a2e35;         /* headings, nav, primary text */
   --color-plum-soft: #75565f;    /* secondary text (AA on ivory) */
   --color-plum-muted: #91717a;   /* decorative / large text only */
   --color-plum-deep: #341f25;    /* deepest tone for gradients */
+
+  /* Always-deep band (pass header) and what sits on it, in both themes */
+  --color-band: #4a2e35;
+  --color-band-accent: #e9c7b6;
+  --color-snow: #faf6f0;
 
   /* Call to action */
   --color-terracotta: #d96b43;
@@ -38,6 +45,8 @@
   /* Category accents (muted, from the original palette) */
   --color-cat-blue: #5a7baf;
   --color-cat-purple: #8469a8;
+  --color-cat-blue-bg: #edf3fb;
+  --color-cat-purple-bg: #f1ebf8;
 
   --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -47,6 +56,55 @@
   --shadow-float: 0 24px 60px rgb(74 46 53 / 0.16);
 
   --radius-card: 20px;
+}
+
+/* =====================================================================
+   Dark mode: deep aubergine canvas, ivory text, coral terracotta.
+   Same token names, so every component follows without per-component
+   dark: classes. public/theme.js sets data-theme before first paint.
+   ===================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ivory: #1b1018;
+  --color-cream: #23161f;
+  --color-surface: #261823;
+  --color-field: #2e1f2b;
+  --color-line: #3a2a36;
+  --color-mauve: #33232f;
+  --color-mauve-strong: #4d3a49;
+  --color-peach: #3a221f;
+  --color-blush: #4a2b2c;
+  --color-scrim: rgb(8 3 8 / 0.6);
+
+  --color-plum: #f6eee7;
+  --color-plum-soft: #cbbac4;
+  --color-plum-muted: #a08b99;
+  --color-plum-deep: #120a10;
+  --color-band: #3a2235;
+
+  --color-terracotta: #e4735a;
+  --color-terracotta-hover: #ec8a70;
+  --color-terracotta-deep: #ef9078;
+
+  --color-sage: #5ec393;
+  --color-sage-bg: #152a20;
+  --color-amber: #e7ad55;
+  --color-amber-bg: #2e2213;
+
+  --color-cat-blue: #8ea9d8;
+  --color-cat-purple: #b298d6;
+  --color-cat-blue-bg: #1c2233;
+  --color-cat-purple-bg: #261d33;
+
+  --shadow-soft: 0 2px 8px rgb(0 0 0 / 0.25);
+  --shadow-lift: 0 12px 28px rgb(0 0 0 / 0.35);
+  --shadow-float: 0 24px 60px rgb(0 0 0 / 0.5);
+}
+:root[data-theme="dark"] .ambient {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgb(228 115 90 / 0.12), transparent 60%),
+    radial-gradient(900px 420px at -10% 10%, rgb(120 60 95 / 0.22), transparent 60%),
+    var(--color-ivory);
 }
 
 @layer base {
@@ -66,7 +124,7 @@
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
-/* Warm ambient backdrop used behind heroes (no dark full-screen surfaces). */
+/* Warm ambient backdrop used behind heroes. */
 .ambient {
   background:
     radial-gradient(1200px 500px at 85% -10%, rgb(217 107 67 / 0.10), transparent 60%),

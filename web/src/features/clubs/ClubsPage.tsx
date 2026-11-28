@@ -39,7 +39,7 @@ export function ClubsPage() {
               <span className="sr-only">Search clubs</span>
               <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-plum-muted" aria-hidden />
               <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search clubs"
-                     className="h-11 w-full rounded-xl border border-line bg-white pr-3 pl-10 text-base focus:border-plum focus:ring-3 focus:ring-plum/10 focus:outline-none" />
+                     className="h-11 w-full rounded-xl border border-line bg-surface pr-3 pl-10 text-base focus:border-plum focus:ring-3 focus:ring-plum/10 focus:outline-none" />
             </label>
           } />
 
@@ -64,7 +64,7 @@ function ClubCard({ club, tint, index }: { club: Club; tint: string; index: numb
   const upcoming = feed.events.filter(e => e.club === club.name && e.lifecycle === 'published' && Date.parse(e.endsAt) > Date.now()).length;
   return (
     <motion.article initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(index, 8) * 0.04 }}
-      className="group flex flex-col rounded-[22px] border border-line bg-white p-5 shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
+      className="group flex flex-col rounded-[22px] border border-line bg-surface p-5 shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
       <div className="flex items-start justify-between gap-3">
         <span className={cx('grid size-14 place-items-center rounded-2xl bg-gradient-to-br font-display text-lg font-extrabold text-white shadow-lift', tint)}>{club.short_name}</span>
         <FollowButton club={club} />

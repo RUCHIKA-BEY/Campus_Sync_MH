@@ -29,7 +29,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           {toasts.map(t => (
             <motion.div key={t.id} layout initial={{ opacity: 0, y: 16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 8, scale: 0.96 }} transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3 text-sm font-medium text-plum shadow-float">
+                        className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-medium text-plum shadow-float">
               {icon[t.kind]}
               <p className="flex-1 pt-0.5">{t.message}</p>
               <button onClick={() => dismiss(t.id)} className="rounded-lg p-0.5 text-plum-muted hover:text-plum" aria-label="Dismiss">

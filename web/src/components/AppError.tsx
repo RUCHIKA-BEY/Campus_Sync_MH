@@ -12,7 +12,7 @@ export function AppError() {
   if (import.meta.env.DEV) console.error(error);
   return (
     <div className="grid min-h-dvh place-items-center bg-ivory px-4">
-      <div role="alert" className="max-w-md rounded-[22px] border border-line bg-white p-8 text-center shadow-soft">
+      <div role="alert" className="max-w-md rounded-[22px] border border-line bg-surface p-8 text-center shadow-soft">
         <h1 className="text-xl font-bold">{stale ? 'CampusSync was updated' : 'Something went wrong'}</h1>
         <p className="mt-2 text-sm text-plum-soft">
           {stale ? 'A new version is available. Reload to continue.' : 'This page hit an unexpected error. Reloading usually fixes it.'}

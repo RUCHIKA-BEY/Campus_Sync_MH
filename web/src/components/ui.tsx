@@ -13,9 +13,9 @@ type Size = 'sm' | 'md' | 'lg';
 
 const variantClass: Record<Variant, string> = {
   primary: 'bg-terracotta text-white shadow-[0_10px_22px_rgb(217_107_67/0.25)] hover:bg-terracotta-hover active:bg-terracotta-deep',
-  secondary: 'bg-white text-plum border border-line shadow-soft hover:bg-cream hover:border-mauve-strong',
+  secondary: 'bg-surface text-plum border border-line shadow-soft hover:bg-cream hover:border-mauve-strong',
   ghost: 'text-plum hover:bg-cream',
-  plum: 'bg-plum text-ivory hover:bg-plum-deep',
+  plum: 'bg-plum text-ivory hover:bg-plum-soft',
 };
 const sizeClass: Record<Size, string> = {
   sm: 'h-9 px-3.5 text-[13px] rounded-xl gap-1.5',
@@ -66,7 +66,7 @@ export function Badge({ tone = 'neutral', icon, children, className }: { tone?: 
 
 // ------------------------------------------------------------ Form fields
 const fieldBase = 'w-full min-h-11 rounded-xl border border-line bg-field px-3.5 text-base text-plum placeholder:text-plum-muted transition ' +
-  'focus:outline-none focus:border-plum focus:bg-white focus:ring-3 focus:ring-plum/10 disabled:opacity-60 read-only:bg-cream read-only:text-plum-soft';
+  'focus:outline-none focus:border-plum focus:bg-surface focus:ring-3 focus:ring-plum/10 disabled:opacity-60 read-only:bg-cream read-only:text-plum-soft';
 
 export function Field({ label, hint, children }: { label: ReactNode; hint?: ReactNode; children: ReactNode }) {
   return (
@@ -99,7 +99,7 @@ export function FormStatus({ kind, children }: { kind: 'error' | 'success'; chil
 
 // ------------------------------------------------------------- Surfaces
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cx('rounded-[var(--radius-card)] border border-line bg-white shadow-soft', className)}>{children}</div>;
+  return <div className={cx('rounded-[var(--radius-card)] border border-line bg-surface shadow-soft', className)}>{children}</div>;
 }
 
 export function Kicker({ children, className }: { children: ReactNode; className?: string }) {
@@ -109,7 +109,7 @@ export function Kicker({ children, className }: { children: ReactNode; className
 export function EmptyState({ icon, title, children, action }: { icon?: ReactNode; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="grid place-items-center gap-3 rounded-[var(--radius-card)] border border-dashed border-mauve-strong bg-cream/60 px-6 py-14 text-center">
-      {icon && <div className="grid size-12 place-items-center rounded-2xl bg-white text-terracotta shadow-soft">{icon}</div>}
+      {icon && <div className="grid size-12 place-items-center rounded-2xl bg-surface text-terracotta shadow-soft">{icon}</div>}
       <h3 className="text-lg">{title}</h3>
       {children && <p className="max-w-md text-sm text-plum-soft">{children}</p>}
       {action}

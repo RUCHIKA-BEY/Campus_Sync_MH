@@ -10,10 +10,10 @@ export function Modal({ open, onOpenChange, title, description, children, wide }
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-plum/30 backdrop-blur-sm" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-scrim backdrop-blur-sm" />
         {/* Width via inline style: Tailwind can't generate classes built at runtime. */}
         <Dialog.Content
-          className="fixed top-1/2 left-1/2 z-50 max-h-[92dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[26px] bg-white p-6 shadow-float focus:outline-none sm:p-7"
+          className="fixed top-1/2 left-1/2 z-50 max-h-[92dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[26px] bg-surface p-6 shadow-float focus:outline-none sm:p-7"
           style={{ width: `min(94vw, ${wide ? 720 : 520}px)` }}>
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18 }}>
             <div className="flex items-start justify-between gap-4">

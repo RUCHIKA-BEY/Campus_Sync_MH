@@ -9,12 +9,12 @@ export function EventCard({ event, now }: { event: CampusEvent; now: Date }) {
   return (
     <motion.article layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.25 }}
-      className="group relative flex flex-col overflow-hidden rounded-[22px] border border-line bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift focus-within:shadow-lift">
+      className="group relative flex flex-col overflow-hidden rounded-[22px] border border-line bg-surface shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift focus-within:shadow-lift">
       <div className="relative aspect-[16/10] overflow-hidden">
         <img src={event.image} alt="" loading="lazy" decoding="async"
              className="size-full object-cover transition duration-500 group-hover:scale-[1.04]" />
         <div className="absolute inset-0 bg-gradient-to-t from-plum-deep/45 via-transparent to-transparent" aria-hidden />
-        <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-plum shadow-soft">{event.categoryName}</span>
+        <span className="absolute top-3 left-3 rounded-full bg-surface/95 px-2.5 py-1 text-[11px] font-bold text-plum shadow-soft">{event.categoryName}</span>
         <BookmarkButton eventId={event.id} title={event.title} className="absolute top-3 right-3 z-10" />
         <DateBlock iso={event.startsAt} className="absolute -bottom-5 left-4 z-10" />
       </div>

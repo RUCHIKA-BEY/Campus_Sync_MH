@@ -50,7 +50,7 @@ export function ProfilePage() {
         <div className="grid content-start gap-6">
           {profile?.role === 'student' && <InterestsCard />}
           <PasswordCard />
-          {roleNav && <Link to={roleNav.to} className="rounded-2xl border border-line bg-white p-4 text-sm font-semibold shadow-soft hover:border-terracotta">
+          {roleNav && <Link to={roleNav.to} className="rounded-2xl border border-line bg-surface p-4 text-sm font-semibold shadow-soft hover:border-terracotta">
             <roleNav.icon className="mr-2 inline size-4 text-terracotta" aria-hidden />Open {roleNav.label}</Link>}
           <Button variant="secondary" onClick={onSignOut}><LogOut className="size-4" />Sign out</Button>
           <p className="text-center text-xs text-plum-muted">Signed in as {session?.user.email}</p>

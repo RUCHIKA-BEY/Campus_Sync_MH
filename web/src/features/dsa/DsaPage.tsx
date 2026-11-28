@@ -123,7 +123,7 @@ export function DsaPage() {
         : office.data.length === 0 ? <FormStatus kind="error">The Office of the DSA host club is missing. Apply migration 12.</FormStatus>
         : (
           <>
-            <p className="mb-5 flex items-start gap-2 rounded-2xl border border-line bg-white px-4 py-3 text-sm text-plum-soft">
+            <p className="mb-5 flex items-start gap-2 rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-plum-soft">
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-sage" aria-hidden />
               Fests, cultural evenings and other events hosted by the Office of the DSA. Every DSA member can draft them; the DSA head approves them.
             </p>
@@ -233,7 +233,7 @@ function ReviewDialog({ e, onClose }: { e: Proposal; onClose: () => void }) {
             (or reuses a listed venue with the same name) and books it, with the usual double-booking check. To refuse the venue, request changes.
           </p>
         ) : (
-          <p className="rounded-xl border border-line bg-white px-3 py-2 text-xs text-plum-soft">
+          <p className="rounded-xl border border-line bg-surface px-3 py-2 text-xs text-plum-soft">
             ✓ No other proposal holds this venue at an overlapping time (the database guarantees this, and re-checks on approval).
           </p>
         )}
@@ -242,7 +242,7 @@ function ReviewDialog({ e, onClose }: { e: Proposal; onClose: () => void }) {
         <label className="grid gap-1.5 text-[13px] font-semibold text-plum-soft">
           Note to the organizer <span className="font-normal text-plum-muted">(required to reject or request changes)</span>
           <textarea value={note} onChange={ev => setNote(ev.target.value)} rows={3} maxLength={1000}
-            className="w-full rounded-xl border border-line bg-field px-3.5 py-2.5 text-base text-plum focus:border-plum focus:bg-white focus:ring-3 focus:ring-plum/10 focus:outline-none" />
+            className="w-full rounded-xl border border-line bg-field px-3.5 py-2.5 text-base text-plum focus:border-plum focus:bg-surface focus:ring-3 focus:ring-plum/10 focus:outline-none" />
         </label>
         <FormStatus kind="error">{error}</FormStatus>
         {!blocked && (

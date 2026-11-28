@@ -62,7 +62,7 @@ function AuthLayout({ kicker, title, lead, children, wide }: { kicker: string; t
               const I = Icon as typeof Sparkles;
               return (
                 <li key={i} className="flex gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-terracotta shadow-soft"><I className="size-5" aria-hidden /></span>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface text-terracotta shadow-soft"><I className="size-5" aria-hidden /></span>
                   <span className="pt-1.5">{text as string}</span>
                 </li>
               );
@@ -129,7 +129,7 @@ export function LoginPage() {
           <div className="mt-2 flex flex-wrap gap-2">
             {DEMO_ACCOUNTS.map(a => (
               <button key={a.email} type="button" onClick={() => { setEmail(a.email); setPassword(''); setDemoNote(`Demo ${a.label.toLowerCase()} selected. Type the demo password.`); passwordRef.current?.focus(); }}
-                      className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-bold text-plum transition hover:border-terracotta hover:text-terracotta-deep">
+                      className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-bold text-plum transition hover:border-terracotta hover:text-terracotta-deep">
                 {a.label}
               </button>
             ))}

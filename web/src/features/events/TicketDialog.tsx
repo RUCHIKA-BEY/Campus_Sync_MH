@@ -41,22 +41,22 @@ export function TicketDialog({ event, registration, open, onOpenChange, demo = t
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-plum/30 backdrop-blur-sm" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-scrim backdrop-blur-sm" />
         <Dialog.Content aria-describedby="ticket-desc"
-          className="fixed top-1/2 left-1/2 z-50 max-h-[92dvh] w-[min(92vw,420px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[28px] bg-white shadow-float focus:outline-none">
+          className="fixed top-1/2 left-1/2 z-50 max-h-[92dvh] w-[min(92vw,420px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[28px] bg-surface shadow-float focus:outline-none">
           <motion.div initial={{ opacity: 0, scale: 0.96, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ type: 'spring', stiffness: 380, damping: 30 }}>
-            <div className="relative rounded-t-[28px] bg-gradient-to-br from-plum to-plum-deep px-6 pt-6 pb-10 text-ivory">
+            <div className="relative rounded-t-[28px] bg-gradient-to-br from-band to-plum-deep px-6 pt-6 pb-10 text-snow">
               <Dialog.Close aria-label="Close ticket" className="absolute top-4 right-4 grid size-9 place-items-center rounded-full bg-white/10 hover:bg-white/20">
                 <X className="size-4" />
               </Dialog.Close>
-              <p className="text-[11px] font-extrabold tracking-[0.16em] text-blush uppercase">CampusSync pass</p>
+              <p className="text-[11px] font-extrabold tracking-[0.16em] text-band-accent uppercase">CampusSync pass</p>
               <Dialog.Title className="mt-2 pr-8 font-display text-xl leading-snug font-extrabold text-white">{event.title}</Dialog.Title>
-              <p className="mt-2 flex items-center gap-1.5 text-sm text-ivory/85"><MapPin className="size-4" aria-hidden />{event.venue}</p>
+              <p className="mt-2 flex items-center gap-1.5 text-sm text-snow/85"><MapPin className="size-4" aria-hidden />{event.venue}</p>
             </div>
             {/* Ticket "perforation" */}
             <div className="relative -mt-5 px-6">
-              <div className="grid place-items-center rounded-3xl border border-line bg-white p-4 shadow-lift">
-                {qr ? <img src={qr} alt={`QR code for pass ${registration.passCode}`} className="size-52" /> : <div className="size-52 animate-pulse rounded-2xl bg-mauve/60" />}
+              <div className="grid place-items-center rounded-3xl border border-line bg-surface p-4 shadow-lift">
+                {qr ? <img src={qr} alt={`QR code for pass ${registration.passCode}`} className="size-52 rounded-xl" /> : <div className="size-52 animate-pulse rounded-2xl bg-mauve/60" />}
                 <div className="mt-3 flex items-center gap-2">
                   <code className="rounded-lg bg-cream px-2.5 py-1 text-sm font-bold tracking-wider text-plum">{registration.passCode}</code>
                   <button type="button" onClick={copy} aria-label="Copy pass code" className="grid size-8 place-items-center rounded-lg text-plum-soft hover:bg-cream hover:text-plum">

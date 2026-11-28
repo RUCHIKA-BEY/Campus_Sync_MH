@@ -25,7 +25,7 @@ export function Recommendations({ limit = 3, title = 'Recommended for you' }: { 
       {recs.isError ? (
         <p className="text-sm text-plum-soft">Recommendations are unavailable right now.</p>
       ) : !items.length ? (
-        <Link to="/profile" className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4 text-sm shadow-soft hover:border-terracotta">
+        <Link to="/profile" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 text-sm shadow-soft hover:border-terracotta">
           <Sparkles className="size-5 text-terracotta" aria-hidden />
           <span>No suggestions yet. Pick interests, follow clubs and add your timetable, and we’ll suggest open events that fit.</span>
         </Link>

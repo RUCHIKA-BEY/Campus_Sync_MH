@@ -91,9 +91,9 @@ export function DiscoverPage() {
               <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-plum-muted" aria-hidden />
               <input type="search" value={filters.query} onChange={e => update({ query: e.target.value })}
                      placeholder="Search events, clubs or venues"
-                     className="h-11 w-full rounded-xl border border-line bg-white pr-3 pl-10 text-base text-plum placeholder:text-plum-muted focus:border-plum focus:ring-3 focus:ring-plum/10 focus:outline-none" />
+                     className="h-11 w-full rounded-xl border border-line bg-surface pr-3 pl-10 text-base text-plum placeholder:text-plum-muted focus:border-plum focus:ring-3 focus:ring-plum/10 focus:outline-none" />
             </label>
-            <div role="group" aria-label="When" className="flex rounded-xl border border-line bg-white p-1">
+            <div role="group" aria-label="When" className="flex rounded-xl border border-line bg-surface p-1">
               {WHEN_OPTIONS.map(o => (
                 <button key={o.value} type="button" aria-pressed={filters.when === o.value} onClick={() => update({ when: o.value })}
                         className={cx('relative rounded-lg px-3 py-1.5 text-[13px] font-semibold transition-colors',
@@ -103,13 +103,13 @@ export function DiscoverPage() {
                 </button>
               ))}
             </div>
-            <Select aria-label="Filter by club" value={filters.club} onChange={e => update({ club: e.target.value })} className="h-11 min-h-0 w-auto max-w-56 bg-white text-sm">
+            <Select aria-label="Filter by club" value={filters.club} onChange={e => update({ club: e.target.value })} className="h-11 min-h-0 w-auto max-w-56 bg-surface text-sm">
               <option value="all">All clubs</option>
               {clubs.map(c => <option key={c} value={c}>{c}</option>)}
             </Select>
             <button type="button" aria-pressed={filters.savedOnly} onClick={() => update({ savedOnly: !filters.savedOnly })}
                     className={cx('inline-flex h-11 items-center gap-1.5 rounded-xl border px-3.5 text-sm font-semibold transition',
-                      filters.savedOnly ? 'border-terracotta bg-peach text-terracotta-deep' : 'border-line bg-white text-plum-soft hover:text-plum')}>
+                      filters.savedOnly ? 'border-terracotta bg-peach text-terracotta-deep' : 'border-line bg-surface text-plum-soft hover:text-plum')}>
               <Bookmark className="size-4" fill={filters.savedOnly ? 'currentColor' : 'none'} aria-hidden /> Saved
               <span className="rounded-md bg-cream px-1.5 text-xs">{savedIds.size}</span>
             </button>
@@ -144,7 +144,7 @@ export function DiscoverPage() {
             </AnimatePresence>
           </motion.div>
         ) : (
-          <div className="grid place-items-center gap-3 rounded-3xl border border-dashed border-mauve-strong bg-white/60 px-6 py-16 text-center">
+          <div className="grid place-items-center gap-3 rounded-3xl border border-dashed border-mauve-strong bg-surface/60 px-6 py-16 text-center">
             <SearchX className="size-8 text-terracotta" aria-hidden />
             <h2 className="text-xl">{filters.savedOnly && savedIds.size === 0 ? 'Nothing saved yet' : 'No events match'}</h2>
             <p className="max-w-sm text-sm text-plum-soft">
@@ -168,7 +168,7 @@ function ForYou({ events }: { events: CampusEvent[] }) {
 
   if (interests.data && interests.data.size === 0) {
     return (
-      <Link to="/profile" className="mt-6 flex items-center gap-3 rounded-2xl border border-line bg-white p-4 text-sm shadow-soft transition hover:border-terracotta">
+      <Link to="/profile" className="mt-6 flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 text-sm shadow-soft transition hover:border-terracotta">
         <Sparkles className="size-5 text-terracotta" aria-hidden />
         <span><strong>Personalise Discover:</strong> pick your interests and we’ll show matching events first.</span>
       </Link>

@@ -42,7 +42,7 @@ function LandingPage() {
         </motion.div>
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pt-8 pb-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-12 lg:pb-24">
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-bold text-terracotta-deep shadow-soft">
+            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-bold text-terracotta-deep shadow-soft">
               <Sparkles className="size-3.5" aria-hidden /> Academic timetable & event coordination
             </span>
             <h1 className="mt-6 text-[clamp(2.6rem,7vw,5.2rem)] leading-[0.95] font-extrabold tracking-[-0.045em]">
@@ -79,10 +79,10 @@ function LandingPage() {
           {hero && (
             <motion.div initial={{ opacity: 0, y: 24, rotate: 1.5 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="relative">
               <div className="absolute -inset-6 -z-10 rounded-[40px] bg-gradient-to-br from-blush/60 via-peach to-transparent blur-2xl" aria-hidden />
-              <Link to={`/events/${hero.id}`} className="group block overflow-hidden rounded-[30px] border border-line bg-white shadow-float">
+              <Link to={`/events/${hero.id}`} className="group block overflow-hidden rounded-[30px] border border-line bg-surface shadow-float">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img src={hero.image} alt="" className="size-full object-cover transition duration-700 group-hover:scale-[1.03]" />
-                  <span className="absolute top-4 left-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold">Next up · {hero.categoryName}</span>
+                  <span className="absolute top-4 left-4 rounded-full bg-surface/95 px-3 py-1.5 text-xs font-bold">Next up · {hero.categoryName}</span>
                 </div>
                 <div className="p-6">
                   <p className="text-xs font-bold text-terracotta-deep">{hero.club}</p>
@@ -105,7 +105,7 @@ function LandingPage() {
         </div>
         <div className="no-scrollbar mt-6 flex gap-2.5 overflow-x-auto pb-1">
           {INTERESTS.map(([slug, name]) => (
-            <Link key={slug} to={`/discover?category=${slug}`} className="shrink-0 rounded-full border border-mauve-strong bg-white px-4 py-2 text-sm font-semibold shadow-soft transition hover:border-terracotta hover:text-terracotta-deep">
+            <Link key={slug} to={`/discover?category=${slug}`} className="shrink-0 rounded-full border border-mauve-strong bg-surface px-4 py-2 text-sm font-semibold shadow-soft transition hover:border-terracotta hover:text-terracotta-deep">
               {name}
             </Link>
           ))}
@@ -130,7 +130,7 @@ function LandingPage() {
               ['Show your pass', 'Get a QR pass that keeps check-in and registration in one place.'],
             ].map(([t, d], i) => (
               <motion.li key={t} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ delay: i * 0.06 }}
-                         className="rounded-[22px] border border-line bg-white p-6 shadow-soft">
+                         className="rounded-[22px] border border-line bg-surface p-6 shadow-soft">
                 <span className="font-display text-sm font-extrabold text-terracotta">0{i + 1}</span>
                 <h3 className="mt-3 text-lg">{t}</h3>
                 <p className="mt-2 text-sm text-plum-soft">{d}</p>

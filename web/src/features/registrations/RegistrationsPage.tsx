@@ -61,14 +61,14 @@ export function RegistrationsPage() {
       </PageHeader>
       {regs.length > 0 && <SampleNotice className="mb-6" />}
 
-      <div role="tablist" aria-label="My events" className="no-scrollbar mb-6 inline-flex max-w-full overflow-x-auto rounded-2xl border border-line bg-white p-1 shadow-soft">
+      <div role="tablist" aria-label="My events" className="no-scrollbar mb-6 inline-flex max-w-full overflow-x-auto rounded-2xl border border-line bg-surface p-1 shadow-soft">
         {tabs.map(t => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
                   className={cx('relative flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold', tab === t.id ? 'text-ivory' : 'text-plum-soft hover:text-plum')}>
             {tab === t.id && <motion.span layoutId="reg-tab" className="absolute inset-0 rounded-xl bg-plum" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
             <t.icon className="relative size-4" aria-hidden />
             <span className="relative">{t.label}</span>
-            <span className={cx('relative rounded-md px-1.5 text-xs', tab === t.id ? 'bg-white/15' : 'bg-cream')}>{countFor(t.id)}</span>
+            <span className={cx('relative rounded-md px-1.5 text-xs', tab === t.id ? 'bg-ivory/15' : 'bg-cream')}>{countFor(t.id)}</span>
           </button>
         ))}
       </div>
@@ -82,7 +82,7 @@ export function RegistrationsPage() {
               </motion.div>
             ) : myOd.data.map(o => (
               <motion.article key={o.request_id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                className="rounded-[22px] border border-line bg-white p-4 shadow-soft">
+                className="rounded-[22px] border border-line bg-surface p-4 shadow-soft">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-base"><Link to={`/events/${o.event_id}`} className="hover:underline">{o.event_title}</Link></h3>
                   <Badge tone={o.status === 'approved' ? 'sage' : o.status === 'pending' ? 'amber' : 'muted'}>{OD_LABEL[o.status]}</Badge>
@@ -100,7 +100,7 @@ export function RegistrationsPage() {
             </motion.div>
           ) : current.map(({ event, reg, demo }) => (
             <motion.article key={`${tab}-${event.id}`} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              className="flex flex-col gap-4 rounded-[22px] border border-line bg-white p-3 shadow-soft sm:flex-row sm:items-center sm:p-4">
+              className="flex flex-col gap-4 rounded-[22px] border border-line bg-surface p-3 shadow-soft sm:flex-row sm:items-center sm:p-4">
               <img src={event.image} alt="" className="h-36 w-full rounded-2xl object-cover sm:h-24 sm:w-36" loading="lazy" />
               <div className="min-w-0 flex-1">
                 <p className="flex items-center gap-2 text-xs font-bold text-terracotta-deep">{event.categoryName} · {event.club}{demo && reg && <Badge tone="amber">Demo</Badge>}</p>

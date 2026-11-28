@@ -244,7 +244,7 @@ function DraftDialog({ event, clubs, onClose }: { event: OrgEvent | null; clubs:
         <Field label="Title"><Input value={f.title} onChange={set('title')} maxLength={150} placeholder="e.g. Design Thinking Sprint" /></Field>
         <Field label="Description">
           <textarea value={f.description} onChange={set('description')} rows={4} maxLength={5000}
-            className="w-full rounded-xl border border-line bg-field px-3.5 py-2.5 text-base text-plum focus:border-plum focus:bg-white focus:outline-none focus:ring-3 focus:ring-plum/10" />
+            className="w-full rounded-xl border border-line bg-field px-3.5 py-2.5 text-base text-plum focus:border-plum focus:bg-surface focus:outline-none focus:ring-3 focus:ring-plum/10" />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <ImagePicker kind="poster" label="Poster" hint="Shown on event cards and behind the event page."
@@ -342,7 +342,7 @@ function ImagePicker({ kind, label, hint, current, change, onChange, onError }: 
           <>
             <img src={shown} alt={`${label} preview`} className="size-full object-cover" />
             <button type="button" onClick={() => onChange(current ? null : undefined)} aria-label={`Remove ${label.toLowerCase()}`}
-                    className="absolute top-2 right-2 grid size-8 place-items-center rounded-full bg-white/95 text-plum shadow-soft hover:text-terracotta-deep">
+                    className="absolute top-2 right-2 grid size-8 place-items-center rounded-full bg-surface/95 text-plum shadow-soft hover:text-terracotta-deep">
               <X className="size-4" />
             </button>
           </>

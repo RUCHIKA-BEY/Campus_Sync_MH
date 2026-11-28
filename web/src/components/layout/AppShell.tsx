@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { motion } from 'motion/react';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { Bell, ChevronDown, LogIn, LogOut, UserRound, BellOff, FlaskConical, CircleUserRound } from 'lucide-react';
+import { Bell, ChevronDown, LogIn, LogOut, UserRound, BellOff, FlaskConical, CircleUserRound, Moon, Sun } from 'lucide-react';
 import { useAuth } from '../../auth/AuthProvider';
 import { isConfigured } from '../../lib/env';
 import { ROLE_LABELS } from '../../lib/types';
@@ -11,6 +11,7 @@ import { friendlyError } from '../../lib/errors';
 import { useToast } from '../Toaster';
 import { buttonClass, cx } from '../ui';
 import { BrandLoader, BrandMark } from '../brand/Brand';
+import { useTheme } from '../../lib/theme';
 import { MAIN_NAV, MOBILE_TABS, ROLE_NAV, type NavItem } from './nav';
 import { notificationLink, timeAgo, useMarkAllRead, useMarkRead, useNotifications, useUnreadCount } from '../../lib/notifications';
 
@@ -77,7 +78,7 @@ function NotificationsMenu() {
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content align="end" sideOffset={8}
-          className="z-50 max-h-[70vh] w-[min(92vw,22rem)] overflow-y-auto rounded-2xl border border-line bg-white p-2 shadow-float">
+          className="z-50 max-h-[70vh] w-[min(92vw,22rem)] overflow-y-auto rounded-2xl border border-line bg-surface p-2 shadow-float">
           <div className="flex items-center justify-between px-2 py-1.5">
             <p className="font-display text-base font-bold">Notifications</p>
             {count > 0 && (
@@ -109,6 +110,17 @@ function NotificationsMenu() {
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
+  );
+}
+
+function ThemeToggle() {
+  const { theme, toggle } = useTheme();
+  const dark = theme === 'dark';
+  return (
+    <button type="button" onClick={toggle} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}
+      className="grid size-10 place-items-center rounded-xl text-plum-soft transition hover:bg-cream hover:text-plum">
+      {dark ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}
+    </button>
   );
 }
 
@@ -152,7 +164,7 @@ function AccountMenu() {
         <ChevronDown className="hidden size-4 text-plum-muted md:block" aria-hidden />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content align="end" sideOffset={8} className="z-50 min-w-56 rounded-2xl border border-line bg-white p-1.5 shadow-float">
+        <DropdownMenu.Content align="end" sideOffset={8} className="z-50 min-w-56 rounded-2xl border border-line bg-surface p-1.5 shadow-float">
           <div className="px-3 py-2">
             <p className="truncate text-sm font-bold">{name}</p>
             <p className="truncate text-xs text-plum-soft">{session.user.email}</p>
@@ -182,7 +194,7 @@ function MobileTabBar() {
   const accountTo = !isConfigured || session ? '/profile' : '/login';
   const tabs: NavItem[] = [...MOBILE_TABS, { to: accountTo, label: session || !isConfigured ? 'Account' : 'Sign in', icon: CircleUserRound }];
   return (
-    <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
+    <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
       <ul className="mx-auto grid max-w-lg grid-cols-5">
         {tabs.map(t => {
           const active = isActive(pathname, t.to) || (t.label === 'Sign in' && ['/login', '/signup'].includes(pathname));
@@ -210,12 +222,13 @@ export function AppShell() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Skip to content</a>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-surface focus:px-4 focus:py-2 focus:shadow-lift">Skip to content</a>
       <header className="sticky top-0 z-40 border-b border-line/80 bg-ivory/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Logo />
           <DesktopNav items={navItems} />
           <div className="flex items-center gap-1.5">
+            <ThemeToggle />
             <NotificationsMenu />
             <AccountMenu />
           </div>

@@ -132,7 +132,7 @@ export function EventDetailPage() {
         {/* Fade the photo into the ivory canvas so the title below stays readable. */}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ivory from-20% via-ivory/75 via-45% to-plum-deep/25" aria-hidden />
         <div className="mx-auto flex h-full max-w-6xl items-start justify-between px-4 pt-5 sm:px-6">
-          <Link to="/discover" className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-2 text-sm font-semibold shadow-soft hover:bg-white">
+          <Link to="/discover" className="inline-flex items-center gap-1.5 rounded-full bg-surface/95 px-3.5 py-2 text-sm font-semibold shadow-soft hover:bg-surface">
             <ArrowLeft className="size-4" aria-hidden /> All events
           </Link>
           <BookmarkButton eventId={event.id} title={event.title} />
@@ -178,7 +178,7 @@ export function EventDetailPage() {
 
           {event.poster && (
             <figure className="mt-8">
-              <a href={event.poster} target="_blank" rel="noreferrer" className="block w-fit overflow-hidden rounded-[22px] border border-line bg-white shadow-soft">
+              <a href={event.poster} target="_blank" rel="noreferrer" className="block w-fit overflow-hidden rounded-[22px] border border-line bg-surface shadow-soft">
                 <img src={event.poster} alt={`Poster for ${event.title}`} loading="lazy" decoding="async" className="max-h-[560px] w-auto max-w-full object-contain" />
               </a>
               <figcaption className="mt-2 text-xs text-plum-muted">Event poster · opens full size</figcaption>

@@ -43,7 +43,7 @@ export function BookmarkButton({ eventId, title, className }: { eventId: string;
   return (
     <motion.button type="button" whileTap={{ scale: 0.85 }} onClick={e => { e.preventDefault(); e.stopPropagation(); toggle(eventId); }}
       aria-pressed={saved} aria-label={saved ? `Remove ${title} from saved` : `Save ${title}`} title={saved ? 'Saved on this device' : 'Save'}
-      className={cx('grid size-10 place-items-center rounded-full bg-white/95 shadow-soft backdrop-blur transition hover:scale-105',
+      className={cx('grid size-10 place-items-center rounded-full bg-surface/95 shadow-soft backdrop-blur transition hover:scale-105',
         saved ? 'text-terracotta' : 'text-plum-soft hover:text-plum', className)}>
       <Bookmark className="size-[18px]" fill={saved ? 'currentColor' : 'none'} aria-hidden />
     </motion.button>
@@ -67,7 +67,7 @@ export function DateBlock({ iso, className }: { iso: string; className?: string 
   const month = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', month: 'short' }).format(d).toUpperCase();
   const day = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric' }).format(d);
   return (
-    <div className={cx('grid w-14 place-items-center rounded-2xl bg-white py-1.5 text-center shadow-lift ring-1 ring-line', className)}>
+    <div className={cx('grid w-14 place-items-center rounded-2xl bg-surface py-1.5 text-center shadow-lift ring-1 ring-line', className)}>
       <span className="text-[10px] font-extrabold tracking-[0.12em] text-terracotta-deep">{month}</span>
       <span className="font-display text-2xl leading-none font-extrabold text-plum">{day}</span>
     </div>

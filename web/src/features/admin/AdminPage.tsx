@@ -123,7 +123,7 @@ function UsersTab() {
           <span className="sr-only">Search users</span>
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-plum-muted" aria-hidden />
           <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search name, email or registration no."
-                 className="h-10 w-full rounded-xl border border-line bg-field pr-3 pl-9 text-sm focus:border-plum focus:bg-white focus:outline-none" />
+                 className="h-10 w-full rounded-xl border border-line bg-field pr-3 pl-9 text-sm focus:border-plum focus:bg-surface focus:outline-none" />
         </label>
         <Select aria-label="Filter by role" value={roleFilter} onChange={e => setRoleFilter(e.target.value as AppRole | 'all')} className="h-10 min-h-0 w-auto text-sm">
           <option value="all">All roles</option>
@@ -174,7 +174,7 @@ function ClubsTab() {
   if (clubs.isError) return <FormStatus kind="error">{friendlyError(clubs.error)}</FormStatus>;
   return (
     <div className="grid gap-4">
-      <p className="rounded-2xl border border-line bg-white p-4 text-sm text-plum-soft">
+      <p className="rounded-2xl border border-line bg-surface p-4 text-sm text-plum-soft">
         An organizer can manage a club’s events only if they have the <strong className="text-plum">Organizer</strong> role
         <em> and</em> are an active <strong className="text-plum">lead</strong> or <strong className="text-plum">coordinator</strong> of that club. The database checks both.
       </p>
@@ -226,7 +226,7 @@ function ClubRow({ club, organizers }: { club: ClubWithMembers; organizers: Arra
               {m.user && m.user.role !== 'organizer' && <Badge tone="amber" className="cursor-help"><span title="Without the Organizer role this membership grants no access">no organizer role</span></Badge>}
               <button type="button" aria-label={`Remove ${m.user?.full_name ?? 'member'}`} disabled={remove.isPending}
                       onClick={() => remove.mutate(m.id, { onSuccess: () => toast('Removed.'), onError: e => toast(friendlyError(e), 'error') })}
-                      className="grid size-7 place-items-center rounded-full text-plum-soft hover:bg-white hover:text-terracotta-deep"><Trash2 className="size-3.5" /></button>
+                      className="grid size-7 place-items-center rounded-full text-plum-soft hover:bg-surface hover:text-terracotta-deep"><Trash2 className="size-3.5" /></button>
             </li>
           ))}
         </ul>

@@ -47,13 +47,13 @@ export function StudentHome() {
         {d && (d.timetable_classes === 0 || d.interests === 0) && (
           <div className="grid gap-3 sm:grid-cols-2">
             {d.timetable_classes === 0 && (
-              <Link to="/timetable" className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4 text-sm shadow-soft hover:border-terracotta">
+              <Link to="/timetable" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 text-sm shadow-soft hover:border-terracotta">
                 <CalendarDays className="size-5 shrink-0 text-terracotta" aria-hidden />
                 <span><strong>Add this term’s timetable.</strong> Without it we can’t tell whether an event clashes with your classes.</span>
               </Link>
             )}
             {d.interests === 0 && (
-              <Link to="/profile" className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4 text-sm shadow-soft hover:border-terracotta">
+              <Link to="/profile" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 text-sm shadow-soft hover:border-terracotta">
                 <Sparkles className="size-5 shrink-0 text-terracotta" aria-hidden />
                 <span><strong>Pick your interests</strong> to get better suggestions.</span>
               </Link>

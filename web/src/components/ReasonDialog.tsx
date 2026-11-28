@@ -24,7 +24,7 @@ export function ReasonDialog({ title, description, label, confirmLabel, minLengt
         <label className="grid gap-1.5 text-[13px] font-semibold text-plum-soft">
           {label}{optional && <span className="font-normal text-plum-muted"> (optional)</span>}
           <textarea value={reason} onChange={e => setReason(e.target.value)} rows={4} maxLength={1000} autoFocus
-            className="w-full rounded-xl border border-line bg-field px-3.5 py-2.5 text-base text-plum focus:border-plum focus:bg-white focus:ring-3 focus:ring-plum/10 focus:outline-none" />
+            className="w-full rounded-xl border border-line bg-field px-3.5 py-2.5 text-base text-plum focus:border-plum focus:bg-surface focus:ring-3 focus:ring-plum/10 focus:outline-none" />
         </label>
         <FormStatus kind="error">{error}</FormStatus>
         <div className="flex justify-end gap-2">

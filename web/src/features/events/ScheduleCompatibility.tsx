@@ -48,7 +48,7 @@ function ClassList({ items, multiDay }: { items: ConflictItem[]; multiDay: boole
   return (
     <ul className="mt-3 grid gap-2">
       {items.map((c, i) => (
-        <li key={i} className="grid gap-x-4 gap-y-0.5 rounded-xl border border-amber/15 bg-white/80 px-3 py-2 sm:grid-cols-[1fr_auto]">
+        <li key={i} className="grid gap-x-4 gap-y-0.5 rounded-xl border border-amber/15 bg-surface/80 px-3 py-2 sm:grid-cols-[1fr_auto]">
           <span className="font-semibold text-plum">{c.subject}{c.course_code && c.course_code !== c.subject ? <span className="font-normal text-plum-soft"> · {c.course_code}</span> : null}{c.room ? <span className="font-normal text-plum-soft"> · {c.room}</span> : null}</span>
           <span className="tabular-nums font-semibold text-amber sm:row-span-2 sm:self-center">{duration(c.overlap_minutes)} overlap</span>
           <span className="text-xs text-plum-soft tabular-nums">Class {multiDay ? `${dayFmt.format(new Date(c.class_start))}, ` : ''}{istTime(c.class_start)} – {istTime(c.class_end)} · overlaps {istTime(c.overlap_start)} – {istTime(c.overlap_end)}</span>

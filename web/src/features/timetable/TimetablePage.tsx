@@ -18,10 +18,10 @@ const TINTS = [
   'bg-peach border-terracotta/40 text-terracotta-deep',
   'bg-mauve border-plum-muted/40 text-plum',
   'bg-sage-bg border-sage/30 text-sage',
-  'bg-[#edf3fb] border-cat-blue/30 text-cat-blue',
-  'bg-[#f1ebf8] border-cat-purple/30 text-cat-purple',
+  'bg-cat-blue-bg border-cat-blue/30 text-cat-blue',
+  'bg-cat-purple-bg border-cat-purple/30 text-cat-purple',
 ];
-const LUNCH_TINT = 'border-dashed bg-white/60 border-plum-muted/40 text-plum-muted';
+const LUNCH_TINT = 'border-dashed bg-surface/60 border-plum-muted/40 text-plum-muted';
 const tintFor = (s: string) => isLunch(s) ? LUNCH_TINT : TINTS[[...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % TINTS.length]!;
 
 export function TimetablePage() {
@@ -55,12 +55,12 @@ export function TimetablePage() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <label className="flex items-center gap-2 text-sm font-semibold text-plum-soft">
           Term
-          <Select value={termId ?? ''} onChange={e => setTermId(e.target.value)} disabled={!terms.data?.length} className="h-10 min-h-0 w-auto bg-white text-sm">
+          <Select value={termId ?? ''} onChange={e => setTermId(e.target.value)} disabled={!terms.data?.length} className="h-10 min-h-0 w-auto bg-surface text-sm">
             {!terms.data?.length && <option value="">{terms.isError ? 'Couldn’t load terms' : 'Loading…'}</option>}
             {terms.data?.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
           </Select>
         </label>
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-plum-soft shadow-soft">
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-xs font-semibold text-plum-soft shadow-soft">
           <Lock className="size-3.5" aria-hidden /> Private: only you can see your timetable
         </p>
       </div>
@@ -157,13 +157,13 @@ function DayList({ slots, days, day, setDay, onEdit }: { slots: Slot[]; days: nu
         {days.map(d => (
           <button key={d} role="tab" type="button" aria-selected={d === day} onClick={() => setDay(d)}
                   className={cx('shrink-0 rounded-2xl border px-4 py-2 text-sm font-bold transition',
-                    d === day ? 'border-plum bg-plum text-ivory' : 'border-line bg-white text-plum-soft')}>
+                    d === day ? 'border-plum bg-plum text-ivory' : 'border-line bg-surface text-plum-soft')}>
             {DAY_SHORT[d - 1]}{d === today && ' •'}
           </button>
         ))}
       </div>
       {items.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-mauve-strong bg-white/70 p-6 text-center text-sm text-plum-soft">No classes on {DAYS[day - 1]}.</p>
+        <p className="rounded-2xl border border-dashed border-mauve-strong bg-surface/70 p-6 text-center text-sm text-plum-soft">No classes on {DAYS[day - 1]}.</p>
       ) : (
         <ol className="grid gap-3">
           {items.map(s => (

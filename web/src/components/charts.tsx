@@ -87,7 +87,7 @@ export function BarTimeline({ data, valueLabel }: { data: Array<{ label: string;
           })}
         </svg>
         {h && hover !== null && (
-          <div className="pointer-events-none absolute -translate-x-1/2 whitespace-nowrap rounded-xl border border-line bg-white px-3 py-1.5 text-xs shadow-lift"
+          <div className="pointer-events-none absolute -translate-x-1/2 whitespace-nowrap rounded-xl border border-line bg-surface px-3 py-1.5 text-xs shadow-lift"
                style={{ left: `${((padL + hover * step + step / 2) / W) * 100}%`, top: 0 }}>
             <span className="font-semibold text-plum">{h.value}</span> <span className="text-plum-soft">{valueLabel.toLowerCase()} · {h.label}</span>
           </div>

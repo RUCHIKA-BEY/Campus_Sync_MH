@@ -20,7 +20,7 @@ export function FeaturedSpotlight({ events, now }: { events: CampusEvent[]; now:
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-plum-deep/90 via-plum-deep/45 to-plum-deep/5" aria-hidden />
         <div className="flex h-full flex-col justify-between p-6 sm:p-8">
           <div className="flex items-start justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-plum">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface/95 px-3 py-1.5 text-xs font-bold text-plum">
               <Sparkles className="size-3.5 text-terracotta" aria-hidden /> Featured · {lead.categoryName}
             </span>
             <BookmarkButton eventId={lead.id} title={lead.title} />
@@ -48,7 +48,7 @@ export function FeaturedSpotlight({ events, now }: { events: CampusEvent[]; now:
       <div className="grid content-start gap-5 lg:col-span-4">
         {rest.slice(0, 2).map((e, i) => (
           <motion.article key={e.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.08 * (i + 1) }}
-            className="group relative flex gap-4 overflow-hidden rounded-[22px] border border-line bg-white p-3 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
+            className="group relative flex gap-4 overflow-hidden rounded-[22px] border border-line bg-surface p-3 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
             <div className="relative w-32 shrink-0 overflow-hidden rounded-2xl sm:w-36">
               <img src={e.image} alt="" loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-105" />
             </div>
