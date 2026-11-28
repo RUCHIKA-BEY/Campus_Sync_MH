@@ -61,7 +61,7 @@
 /* =====================================================================
    Dark mode: deep aubergine canvas, ivory text, coral terracotta.
    Same token names, so every component follows without per-component
-   dark: classes. public/theme.js sets data-theme before first paint.
+   dark: classes. The header icon sets data-theme="dark" (light by default).
    ===================================================================== */
 :root[data-theme="dark"] {
   color-scheme: dark;
