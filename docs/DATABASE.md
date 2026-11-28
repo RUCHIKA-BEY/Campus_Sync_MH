@@ -1,6 +1,6 @@
 # CampusSync — Database
 
-PostgreSQL on Supabase: **21 tables, 75 RLS policies (+3 Storage policies), 11 triggers, 41 callable functions**, built by 14 migrations in `supabase/migrations/`. The original design and decisions (D1–D9) are in [SCHEMA_PROPOSAL.md](SCHEMA_PROPOSAL.md), which includes the ER diagram. This page is the as-built reference.
+PostgreSQL on Supabase: **31 tables, 85 RLS policies (+6 Storage policies), 17 triggers, 82 callable functions**, built by 20 migrations in `supabase/migrations/`. The original design and decisions (D1–D9) are in [SCHEMA_PROPOSAL.md](SCHEMA_PROPOSAL.md), which includes the ER diagram. This page is the as-built reference.
 
 ## 1. Migrations
 
@@ -20,6 +20,12 @@ PostgreSQL on Supabase: **21 tables, 75 RLS policies (+3 Storage policies), 11 t
 | 12 | `20261125000100_dsa_events_venue_requests_media` | Office of the DSA host club + DSA-head approval; venue requests (added to the venue list on approval); poster/banner columns and the public `event-media` Storage bucket (JPG/PNG/WebP, 2 MB) |
 | 13 | `20261126000100_lunch_not_a_clash` | Timetable entries named "Lunch" (or Lunch break/hour/time) are free time: skipped by the clash check, still shown in the timetable |
 | 14 | `20261128000100_schedule_preview` | `check_timetable_window(start, end)`: the signed-in student's OWN timetable against a time window, using the same `_timetable_conflict`. Lets sample events (which exist only in the browser) show a clash preview. Stores nothing; registration is unchanged |
+| 15 | `20261201000100_applications_and_documents` | Formal **role requests** (organizer for an existing club; DSA/Admin can't be requested) and **new-club applications**, decided only by admins in `decide_role_request` / `decide_club_application` (approval grants the role + membership, or creates the club + lead + founders in one transaction). Private `application-docs` bucket. DSA/Admin appointments need a reason and an office-order reference (`admin_appoint_role`). See [ROLE_AND_CLUB_APPROVAL_DESIGN.md](ROLE_AND_CLUB_APPROVAL_DESIGN.md) |
+| 16 | `20261201000200_event_budgets` | **Budget & Resources** in separate private tables (`event_budgets`, items with database-computed line totals, revisions, insert-only snapshots). The DSA decides the budget before approving; above `budget_dsa_limit_inr` an admin records the finance sign-off; approved budgets change only through an approved revision |
+| 17 | `20261201000300_event_volunteers` | **Volunteers** per approved event with a bounded duty window, acceptance by the student, no overlapping duties, and duty confirmed afterwards by another manager. No OD by itself |
+| 18 | `20261201000400_attendance_check_out` | **QR check-out** and organizer "confirm participation until"; `_participation_window()` = check-in → check-out/confirmed time. A check-in alone gives no window |
+| 19 | `20261201000500_class_specific_od` | **Class-specific On-Duty** after verified participation or confirmed duty: `od_claim_options`, `submit_od_claim` (student declares each class missed/attended), `decide_od_items` (per class), one claim per class period across all events. `request_od` retired; legacy requests stay decidable. Organizers see counts only |
+| 20 | `20261201000600_reports` | Role-checked data for the **Excel reports**: `event_report(event)` (organizers get OD counts only; DSA/admins class-level) and `admin_overview_report(from, to)`. Every export is audited |
 
 Seed data (fictional, development only) is in `supabase/seed.sql`; it isn't a migration.
 

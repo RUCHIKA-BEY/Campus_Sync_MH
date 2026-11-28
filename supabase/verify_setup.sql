@@ -10,6 +10,12 @@
 -- rows marked [m12] need 20261125000100 (DSA events, venue requests, event media);
 -- rows marked [m13] need 20261126000100 (lunch entries are not class clashes).
 -- rows marked [m14] need 20261128000100 (timetable check for sample events).
+-- rows marked [m15] need 20261201000100 (role requests, club applications, documents).
+-- rows marked [m16] need 20261201000200 (event budgets).
+-- rows marked [m17] need 20261201000300 (event volunteers).
+-- rows marked [m18] need 20261201000400 (check-out, verified participation).
+-- rows marked [m19] need 20261201000500 (class-specific On-Duty).
+-- rows marked [m20] need 20261201000600 (Excel report data).
 -- The last two rows read the Supabase CLI's migration history table
 -- (supabase_migrations.schema_migrations); before you run
 -- `supabase migration repair` they show "no history table yet".
@@ -32,7 +38,7 @@ checks(check_name, expected, actual, passed) as (
   values
   ('btree_gist extension installed', '1',
      (select count(*)::text from pg_extension where extname = 'btree_gist'), null::boolean),
-  ('public tables', '21',
+  ('public tables', '31',
      (select count(*)::text from pg_tables where schemaname = 'public'), null),
   ('tables WITHOUT row level security', '0',
      (select count(*)::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -40,7 +46,7 @@ checks(check_name, expected, actual, passed) as (
   ('tables with NO policy', '0',
      (select count(*)::text from pg_tables t where t.schemaname = 'public'
         and not exists (select 1 from pg_policies p where p.schemaname = 'public' and p.tablename = t.tablename)), null),
-  ('RLS policies', '75',
+  ('RLS policies', '85',
      (select count(*)::text from pg_policies where schemaname = 'public'), null),
   ('signup trigger on auth.users', '1',
      (select count(*)::text from pg_trigger where tgname = 'on_auth_user_created' and not tgisinternal), null),
@@ -124,8 +130,45 @@ checks(check_name, expected, actual, passed) as (
      (select case when bool_or(has_function_privilege('authenticated', p.oid, 'EXECUTE')) then 'yes' else 'no' end
              || ' / ' || case when bool_or(has_function_privilege('anon', p.oid, 'EXECUTE')) then 'yes' else 'no' end
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'check_timetable_window'), null),
+  ('[m15] application tables (role requests, club applications, members, documents)', '4',
+     (select count(*)::text from pg_tables where schemaname = 'public'
+        and tablename in ('role_requests', 'club_applications', 'club_application_members', 'application_documents')), null),
+  ('[m15] application documents bucket is private', 'private',
+     coalesce((select case when public then 'PUBLIC' else 'private' end from storage.buckets where id = 'application-docs'), 'missing'), null),
+  ('[m15] decide_role_request: logged-in yes / visitors no', 'yes / no',
+     (select case when bool_or(has_function_privilege('authenticated', p.oid, 'EXECUTE')) then 'yes' else 'no' end
+             || ' / ' || case when bool_or(has_function_privilege('anon', p.oid, 'EXECUTE')) then 'yes' else 'no' end
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'decide_role_request'), null),
+  ('[m16] budget tables (budgets, items, revisions, snapshots)', '4',
+     (select count(*)::text from pg_tables where schemaname = 'public'
+        and tablename in ('event_budgets', 'event_budget_items', 'event_budget_revisions', 'event_budget_snapshots')), null),
+  ('[m16] decide_event_budget: logged-in yes / visitors no', 'yes / no',
+     (select case when bool_or(has_function_privilege('authenticated', p.oid, 'EXECUTE')) then 'yes' else 'no' end
+             || ' / ' || case when bool_or(has_function_privilege('anon', p.oid, 'EXECUTE')) then 'yes' else 'no' end
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'decide_event_budget'), null),
+  ('[m17] volunteers table', '1', (select count(*)::text from pg_tables where schemaname = 'public' and tablename = 'event_volunteers'), null),
+  ('[m17] invite_volunteer: logged-in yes / visitors no', 'yes / no',
+     (select case when bool_or(has_function_privilege('authenticated', p.oid, 'EXECUTE')) then 'yes' else 'no' end
+             || ' / ' || case when bool_or(has_function_privilege('anon', p.oid, 'EXECUTE')) then 'yes' else 'no' end
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'invite_volunteer'), null),
+  ('[m18] attendance has check-out columns', '2',
+     (select count(*)::text from information_schema.columns where table_schema = 'public' and table_name = 'attendance_records'
+        and column_name in ('checked_out_at', 'participation_confirmed_until')), null),
+  ('[m18] check_out: logged-in yes / visitors no', 'yes / no',
+     (select case when bool_or(has_function_privilege('authenticated', p.oid, 'EXECUTE')) then 'yes' else 'no' end
+             || ' / ' || case when bool_or(has_function_privilege('anon', p.oid, 'EXECUTE')) then 'yes' else 'no' end
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'check_out'), null),
+  ('[m19] per-class OD items table', '1', (select count(*)::text from pg_tables where schemaname = 'public' and tablename = 'od_request_items'), null),
+  ('[m19] submit_od_claim: logged-in yes / visitors no', 'yes / no',
+     (select case when bool_or(has_function_privilege('authenticated', p.oid, 'EXECUTE')) then 'yes' else 'no' end
+             || ' / ' || case when bool_or(has_function_privilege('anon', p.oid, 'EXECUTE')) then 'yes' else 'no' end
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'submit_od_claim'), null),
+  ('[m20] event_report: logged-in yes / visitors no', 'yes / no',
+     (select case when bool_or(has_function_privilege('authenticated', p.oid, 'EXECUTE')) then 'yes' else 'no' end
+             || ' / ' || case when bool_or(has_function_privilege('anon', p.oid, 'EXECUTE')) then 'yes' else 'no' end
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'event_report'), null),
   ('categories (migration data)', '8',  (select count(*)::text from public.categories), null),
-  ('platform settings (migration data)', '7', (select count(*)::text from public.platform_settings), null),
+  ('platform settings (migration data)', '13', (select count(*)::text from public.platform_settings), null),
   ('departments (seed, at least 1)', '≥ 1', (select count(*)::text from public.departments),
      (select count(*) > 0 from public.departments)),
   ('venues (seed, at least 1)', '≥ 1', (select count(*)::text from public.venues),
@@ -134,9 +177,9 @@ checks(check_name, expected, actual, passed) as (
      (select count(*) > 0 from public.clubs)),
   ('academic terms (seed, at least 1)', '≥ 1', (select count(*)::text from public.academic_terms),
      (select count(*) > 0 from public.academic_terms)),
-  ('migration history: versions recorded', '14',
+  ('migration history: versions recorded', '20',
      coalesce((select applied_count from history), 'no history table yet'), null),
-  ('migration history: latest version', '20261128000100',
+  ('migration history: latest version', '20261201000600',
      coalesce((select latest_version from history), 'no history table yet'), null)
 )
 select case when coalesce(passed, expected = actual) then '✅' else '❌' end as ok,

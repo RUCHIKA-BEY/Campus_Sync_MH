@@ -29,6 +29,12 @@ const TimetablePage = page(() => import('./features/timetable/TimetablePage'), '
 const OrganizerPage = page(() => import('./features/organizer/OrganizerPage'), 'OrganizerPage');
 const DsaPage = page(() => import('./features/dsa/DsaPage'), 'DsaPage');
 const AdminPage = page(() => import('./features/admin/AdminPage'), 'AdminPage');
+const ApplicationsPage = page(() => import('./features/applications/ApplicationsPage'), 'ApplicationsPage');
+const RoleRequestPage = page(() => import('./features/applications/RoleRequestPage'), 'RoleRequestPage');
+const ClubApplicationPage = page(() => import('./features/applications/ClubApplicationPage'), 'ClubApplicationPage');
+const MyVolunteeringPage = page(() => import('./features/volunteers/MyVolunteeringPage'), 'MyVolunteeringPage');
+const MyOdPage = page(() => import('./features/od/MyOdPage'), 'MyOdPage');
+const OdClaimPage = page(() => import('./features/od/MyOdPage'), 'OdClaimPage');
 const NotificationsPage = page(() => import('./features/notifications/NotificationsPage'), 'NotificationsPage');
 const NotFoundPage = page(() => import('./features/misc/StatusPages'), 'NotFoundPage');
 
@@ -48,6 +54,12 @@ const router = createBrowserRouter([
       { path: '/registrations', element: <Protected access={{ kind: 'signed-in' }}><RegistrationsPage /></Protected> },
       { path: '/profile', element: <Protected access={{ kind: 'signed-in' }}><ProfilePage /></Protected> },
       { path: '/notifications', element: <Protected access={{ kind: 'signed-in' }}><NotificationsPage /></Protected> },
+      { path: '/applications', element: <Protected access={{ kind: 'signed-in' }}><ApplicationsPage /></Protected> },
+      { path: '/applications/role/:id', element: <Protected access={{ kind: 'signed-in' }}><RoleRequestPage /></Protected> },
+      { path: '/applications/club/:id', element: <Protected access={{ kind: 'signed-in' }}><ClubApplicationPage /></Protected> },
+      { path: '/volunteering', element: <Protected access={{ kind: 'signed-in' }}><MyVolunteeringPage /></Protected> },
+      { path: '/od', element: <Protected access={{ kind: 'signed-in' }}><MyOdPage /></Protected> },
+      { path: '/od/:id', element: <Protected access={{ kind: 'signed-in' }}><OdClaimPage /></Protected> },
       { path: '/timetable', element: <Protected access={{ kind: 'signed-in' }}><TimetablePage /></Protected> },
       { path: '/organizer', element: <Protected access={{ kind: 'role', roles: ['organizer'] }}><OrganizerPage /></Protected> },
       { path: '/dsa', element: <Protected access={{ kind: 'role', roles: ['dsa'] }}><DsaPage /></Protected> },

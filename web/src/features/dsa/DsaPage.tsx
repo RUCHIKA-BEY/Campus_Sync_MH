@@ -3,6 +3,10 @@ import { useQuery } from '@tanstack/react-query';
 import { ClipboardCheck, FileClock, Inbox, CheckCircle2, XCircle, MapPin, FlaskConical, Eye, Megaphone, PlayCircle, PartyPopper, ShieldCheck } from 'lucide-react';
 import { Badge, Button, Card, EmptyState, FormStatus, PageHeader, Skeleton } from '../../components/ui';
 import { Modal } from '../../components/Modal';
+import { BudgetReview, RevisionQueue, changedAmounts } from '../budget/BudgetPanels';
+import { BUDGET_STATUS_LABEL, useDecideBudget, useEventBudget } from '../../lib/budget';
+import { inr } from '../../lib/applications';
+import { EventReportButton } from '../reports/ReportButtons';
 import { StatCard } from '../../components/StatCard';
 import { Tabs } from '../../components/Tabs';
 import { useToast } from '../../components/Toaster';
@@ -101,6 +105,7 @@ export function DsaPage() {
         ]} />
       </div>
 
+      {tab === 'proposals' && <RevisionQueue />}
       {tab === 'proposals' && (
         proposals.isError ? <FormStatus kind="error">{friendlyError(proposals.error)}</FormStatus>
         : proposals.isPending ? <Skeleton className="h-48" />
@@ -169,6 +174,7 @@ function ProposalRow({ e, onReview }: { e: Proposal; onReview: () => void }) {
           </Button>
         )}
         {awaiting && <Button size="sm" variant={blocked ? 'secondary' : 'primary'} onClick={onReview}><Eye className="size-4" />{blocked ? 'View' : 'Review'}</Button>}
+        {!awaiting && e.status !== 'rejected' && <EventReportButton eventId={e.id} />}
         {e.status === 'approved' && (
           <Button size="sm" loading={publish.isPending}
             onClick={() => publish.mutate(e.id, { onSuccess: () => toast('Published to Discover.', 'success'), onError: err => toast(friendlyError(err), 'error') })}>
@@ -182,6 +188,11 @@ function ProposalRow({ e, onReview }: { e: Proposal; onReview: () => void }) {
 
 function ReviewDialog({ e, onClose }: { e: Proposal; onClose: () => void }) {
   const review = useReviewEvent();
+  const budget = useEventBudget(e.id);
+  const decideBudget = useDecideBudget();
+  const [amounts, setAmounts] = useState<Record<string, string>>({});
+  const b = budget.data?.budget;
+  const hasBudget = Boolean(b && b.status !== 'draft' && b.status !== 'not_required');
   const dsaEvent = Boolean(e.club?.is_dsa_office);
   const canReview = useCanReview(e.id, dsaEvent);
   const blocked = dsaEvent && canReview.data === false;
@@ -194,6 +205,17 @@ function ReviewDialog({ e, onClose }: { e: Proposal; onClose: () => void }) {
   const decide = (decision: Decision) => {
     setError(null);
     if (decision !== 'approve' && note.trim().length < 10) return setError('Please write a reason of at least 10 characters for the organizer.');
+    if (decision === 'approve' && hasBudget && budget.data) {
+      // Record the budget decision first; approving the event without one is refused by the database.
+      decideBudget.mutate({ eventId: e.id, amounts: changedAmounts(budget.data.items, amounts), note: note.trim() }, {
+        onSuccess: () => runReview(decision),
+        onError: err => setError(friendlyError(err)),
+      });
+      return;
+    }
+    runReview(decision);
+  };
+  const runReview = (decision: Decision) => {
     review.mutate({ id: e.id, decision, note: note.trim() || undefined }, {
       onSuccess: () => {
         toast(decision === 'approve' ? 'Approved. The organizer can now publish it.' : decision === 'reject' ? 'Rejected. The organizer was notified.' : 'Changes requested. The organizer was notified.', 'success');
@@ -239,6 +261,22 @@ function ReviewDialog({ e, onClose }: { e: Proposal; onClose: () => void }) {
         )}
         {blocked && <FormStatus kind="error">This event is hosted by the Office of the DSA, so the DSA head decides it.</FormStatus>}
         <SchedulingWarnings eventId={e.id} scope={e.scope} />
+        {hasBudget && b && budget.data && (
+          <section className="grid gap-3 rounded-2xl border border-line p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-base">Budget &amp; resources</h3>
+              <span className="text-xs font-semibold text-plum-soft">{BUDGET_STATUS_LABEL[b.status]}</span>
+            </div>
+            <BudgetReview items={budget.data.items} amounts={amounts} setAmounts={setAmounts} sponsorship={b.sponsorship_amount} clubFunds={b.club_funds_available} requested={b.university_amount_requested} />
+            <dl className="grid gap-2 text-sm sm:grid-cols-2">
+              <div><dt className="text-xs text-plum-muted">Funding source</dt><dd>{b.funding_source_note ?? '—'}</dd></div>
+              <div><dt className="text-xs text-plum-muted">Sponsorship · club funds</dt><dd>{inr(b.sponsorship_amount)} · {inr(b.club_funds_available)}</dd></div>
+              <div className="sm:col-span-2"><dt className="text-xs text-plum-muted">Justification</dt><dd className="whitespace-pre-line">{b.budget_justification ?? '—'}</dd></div>
+              {b.additional_resources && <div className="sm:col-span-2"><dt className="text-xs text-plum-muted">Additional resources</dt><dd>{b.additional_resources}</dd></div>}
+            </dl>
+            <p className="text-xs text-plum-muted">Approving the event also approves this budget with the amounts above (explain reductions in the note). Contributions above the DSA limit wait for a finance sign-off recorded by an admin.</p>
+          </section>
+        )}
         <label className="grid gap-1.5 text-[13px] font-semibold text-plum-soft">
           Note to the organizer <span className="font-normal text-plum-muted">(required to reject or request changes)</span>
           <textarea value={note} onChange={ev => setNote(ev.target.value)} rows={3} maxLength={1000}
@@ -249,7 +287,7 @@ function ReviewDialog({ e, onClose }: { e: Proposal; onClose: () => void }) {
           <div className="flex flex-wrap justify-end gap-2">
             <Button variant="ghost" onClick={() => decide('reject')} disabled={review.isPending} className="text-terracotta-deep"><XCircle className="size-4" />Reject</Button>
             <Button variant="secondary" onClick={() => decide('request_changes')} disabled={review.isPending}>Request changes</Button>
-            <Button onClick={() => decide('approve')} loading={review.isPending}><CheckCircle2 className="size-4" />{request ? 'Approve & add venue' : 'Approve'}</Button>
+            <Button onClick={() => decide('approve')} loading={review.isPending || decideBudget.isPending}><CheckCircle2 className="size-4" />{request ? 'Approve & add venue' : 'Approve'}</Button>
           </div>
         )}
       </div>

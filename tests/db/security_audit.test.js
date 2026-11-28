@@ -27,14 +27,18 @@ test('logged-in users can call exactly the designed API (no internal helpers)', 
     assert.ok(!fns.includes(forbidden), `${forbidden} must not be callable`);
   }
   assert.deepEqual(fns, [
-    'admin_dashboard', 'admin_set_user_active', 'admin_set_user_role', 'can_edit_event_media', 'can_review_event', 'can_review_od',
+    'admin_appoint_role', 'admin_dashboard', 'admin_overview_report', 'admin_record_finance_signoff', 'admin_set_user_active', 'admin_set_user_role', 'attach_application_document',
+    'can_edit_event_media', 'can_review_event', 'can_review_od', 'can_see_event_budget', 'can_upload_application_doc',
     'cancel_event', 'cancel_registration',
-    'check_in', 'check_timetable_conflict', 'check_timetable_window', 'close_attendance_session', 'complete_event', 'current_app_role', 'decide_od',
-    'dsa_dashboard', 'event_scheduling_warnings', 'get_event_attendance', 'get_event_registrants', 'get_event_seats',
-    'get_od_queue', 'get_recommendations', 'has_role', 'is_club_manager', 'is_dsa_head', 'manages_event', 'mark_attendance_manual',
-    'my_attendance', 'my_od_requests', 'open_attendance_session', 'organizer_dashboard', 'publish_event',
-    'register_for_event', 'reopen_event', 'request_od', 'review_event', 'revoke_attendance', 'start_event_review',
-    'student_dashboard', 'submit_event', 'time_multirange', 'time_range', 'withdraw_od',
+    'check_in', 'check_out', 'check_timetable_conflict', 'check_timetable_window', 'close_attendance_session', 'complete_event', 'confirm_participation', 'confirm_volunteer_duty', 'current_app_role', 'decide_budget_revision', 'decide_club_application', 'decide_event_budget', 'decide_od', 'decide_od_items', 'decide_role_request',
+    'dsa_dashboard', 'event_budget_summary', 'event_report', 'event_scheduling_warnings', 'get_event_attendance', 'get_event_registrants', 'get_event_seats', 'get_event_volunteers',
+    'get_od_queue', 'get_od_review', 'get_recommendations', 'has_role', 'invite_volunteer', 'is_club_manager', 'is_dsa_head', 'lookup_student', 'manages_event', 'mark_attendance_manual',
+    'mark_volunteer_no_show',
+    'my_attendance', 'my_od_claims', 'my_od_requests', 'my_volunteer_assignments', 'od_claim_options', 'od_review_queue', 'open_attendance_session', 'organizer_dashboard', 'organizer_od_summary', 'publish_event',
+    'register_for_event', 'remove_application_document', 'remove_volunteer', 'reopen_event', 'request_budget_revision', 'request_od', 'respond_volunteer_invite', 'review_event', 'revoke_attendance',
+    'save_club_application', 'save_event_budget', 'save_role_request', 'start_club_application_review', 'start_event_review', 'start_role_request_review',
+    'student_dashboard', 'submit_club_application', 'submit_event', 'submit_od_claim', 'submit_role_request', 'time_multirange', 'time_range', 'update_volunteer_duty',
+    'withdraw_club_application', 'withdraw_od', 'withdraw_role_request',
   ], 'a new function was exposed: review it, then update this list on purpose');
 });
 

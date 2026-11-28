@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { motion } from 'motion/react';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { Bell, ChevronDown, LogIn, LogOut, UserRound, BellOff, FlaskConical, CircleUserRound, Moon, Sun } from 'lucide-react';
+import { Bell, ChevronDown, LogIn, LogOut, UserRound, BellOff, FlaskConical, CircleUserRound, Moon, Sun, FileSignature, HandHeart, BadgeCheck } from 'lucide-react';
 import { useAuth } from '../../auth/AuthProvider';
 import { isConfigured } from '../../lib/env';
 import { ROLE_LABELS } from '../../lib/types';
@@ -172,6 +172,15 @@ function AccountMenu() {
           <DropdownMenu.Separator className="my-1 h-px bg-line" />
           <DropdownMenu.Item onSelect={() => navigate('/profile')} className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm outline-none data-[highlighted]:bg-cream">
             <UserRound className="size-4 text-plum-soft" /> Profile & interests
+          </DropdownMenu.Item>
+          <DropdownMenu.Item onSelect={() => navigate('/applications')} className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm outline-none data-[highlighted]:bg-cream">
+            <FileSignature className="size-4 text-plum-soft" /> My applications
+          </DropdownMenu.Item>
+          <DropdownMenu.Item onSelect={() => navigate('/volunteering')} className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm outline-none data-[highlighted]:bg-cream">
+            <HandHeart className="size-4 text-plum-soft" /> My volunteering
+          </DropdownMenu.Item>
+          <DropdownMenu.Item onSelect={() => navigate('/od')} className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm outline-none data-[highlighted]:bg-cream">
+            <BadgeCheck className="size-4 text-plum-soft" /> My On-Duty
           </DropdownMenu.Item>
           {roleNav && (
             <DropdownMenu.Item onSelect={() => navigate(roleNav.to)} className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm outline-none data-[highlighted]:bg-cream">

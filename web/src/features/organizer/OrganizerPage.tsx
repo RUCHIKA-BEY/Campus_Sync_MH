@@ -1,10 +1,14 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
-import { CalendarPlus, FilePen, Send, Trash2, Users, FileText, Clock3, CheckCircle2, MapPin, FlaskConical, RotateCcw, Megaphone, Ban, QrCode, ImagePlus, X } from 'lucide-react';
+import { CalendarPlus, FilePen, Send, Trash2, Users, FileText, Clock3, CheckCircle2, MapPin, FlaskConical, RotateCcw, Megaphone, Ban, QrCode, ImagePlus, X, Wallet, HandHeart, BadgeCheck } from 'lucide-react';
 import { ReasonDialog } from '../../components/ReasonDialog';
 import { RegistrantsDialog } from './RegistrantsDialog';
 import { AttendanceDialog } from './AttendanceDialog';
 import { OrganizerInsights } from './OrganizerInsights';
 import { SchedulingWarnings } from '../events/SchedulingWarnings';
+import { BudgetChip, BudgetDialog } from '../budget/BudgetPanels';
+import { VolunteersDialog } from '../volunteers/VolunteersDialog';
+import { OdSummaryDialog } from '../od/OdSummaryDialog';
+import { EventReportButton } from '../reports/ReportButtons';
 import { useDepartments } from '../../lib/queries';
 import { useCancelEvent, useCompleteEvent, usePublishEvent, useReopenEvent, useSubmitEvent } from '../../lib/workflow';
 import { useAuth } from '../../auth/AuthProvider';
@@ -114,6 +118,9 @@ function EventRow({ event, clubName, reviewerLabel, onEdit }: { event: OrgEvent;
   const [cancelling, setCancelling] = useState(false);
   const [showRegistrants, setShowRegistrants] = useState(false);
   const [showAttendance, setShowAttendance] = useState(false);
+  const [budget, setBudget] = useState<'edit' | 'revision' | null>(null);
+  const [showVolunteers, setShowVolunteers] = useState(false);
+  const [showOd, setShowOd] = useState(false);
   const editable = EDITABLE.includes(event.status);
   const ended = Date.parse(event.ends_at) <= Date.now();
   // Run an action and report the database's answer in plain language.
@@ -129,6 +136,7 @@ function EventRow({ event, clubName, reviewerLabel, onEdit }: { event: OrgEvent;
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone={STATUS_TONE[event.status]}>{STATUS_LABEL[event.status]}</Badge>
           {event.od_eligible && <Badge tone="terracotta">OD eligible</Badge>}
+          <BudgetChip eventId={event.id} />
           <span className="text-xs text-plum-soft">{clubName} · {event.category?.name}</span>
         </div>
         <h3 className="mt-1.5 truncate text-base">{event.title}</h3>
@@ -147,6 +155,11 @@ function EventRow({ event, clubName, reviewerLabel, onEdit }: { event: OrgEvent;
         {['published', 'completed', 'cancelled'].includes(event.status) && <Button variant="secondary" size="sm" onClick={() => setShowRegistrants(true)}><Users className="size-4" />Registrants</Button>}
         {['published', 'completed'].includes(event.status) && <Button size="sm" onClick={() => setShowAttendance(true)}><QrCode className="size-4" />Check-in</Button>}
         {editable && <Button variant="secondary" size="sm" onClick={onEdit}><FilePen className="size-4" />Edit</Button>}
+        {editable && <Button variant="secondary" size="sm" onClick={() => setBudget('edit')}><Wallet className="size-4" />Budget</Button>}
+        {['approved', 'published', 'completed'].includes(event.status) && <Button variant="secondary" size="sm" onClick={() => setShowVolunteers(true)}><HandHeart className="size-4" />Volunteers</Button>}
+        {['published', 'completed'].includes(event.status) && ended && <Button variant="ghost" size="sm" onClick={() => setShowOd(true)}><BadgeCheck className="size-4" />On-Duty</Button>}
+        {['approved', 'published', 'completed'].includes(event.status) && <EventReportButton eventId={event.id} />}
+        {['approved', 'published'].includes(event.status) && !ended && <Button variant="ghost" size="sm" onClick={() => setBudget('revision')}><Wallet className="size-4" />Revise budget</Button>}
         {event.status === 'draft' && (confirm ? (
           <>
             <Button variant="plum" size="sm" loading={remove.isPending} onClick={() => remove.mutate(event.id, { onSuccess: () => toast('Draft deleted.'), onError: e => toast(friendlyError(e), 'error') })}>Delete</Button>
@@ -173,7 +186,7 @@ function EventRow({ event, clubName, reviewerLabel, onEdit }: { event: OrgEvent;
           <Button variant="ghost" size="sm" onClick={() => setCancelling(true)} className="text-terracotta-deep"><Ban className="size-4" />Cancel event</Button>
         )}
       </div>
-      {showAttendance && <AttendanceDialog eventId={event.id} title={event.title} onClose={() => setShowAttendance(false)} />}
+      {showAttendance && <AttendanceDialog eventId={event.id} title={event.title} startsAt={event.starts_at} endsAt={event.ends_at} onClose={() => setShowAttendance(false)} />}
       {showRegistrants && <RegistrantsDialog eventId={event.id} title={event.title} capacity={event.capacity} onClose={() => setShowRegistrants(false)} />}
       {cancelling && (
         <ReasonDialog title={`Cancel “${event.title}”?`} label="Reason (shown to registered students)" confirmLabel="Cancel event"
@@ -184,6 +197,9 @@ function EventRow({ event, clubName, reviewerLabel, onEdit }: { event: OrgEvent;
             catch (e) { throw new Error(friendlyError(e)); }
           }} />
       )}
+      {budget && <BudgetDialog event={event} mode={budget} onClose={() => setBudget(null)} />}
+      {showVolunteers && <VolunteersDialog event={event} onClose={() => setShowVolunteers(false)} />}
+      {showOd && <OdSummaryDialog eventId={event.id} title={event.title} onClose={() => setShowOd(false)} />}
     </Card>
   );
 }

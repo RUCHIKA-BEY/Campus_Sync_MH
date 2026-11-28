@@ -35,52 +35,39 @@ async function registerAs(student, eventId) {
 async function slot(student, term, start, end) {
   await db.query(`insert into public.timetable_slots (student_id, term_id, subject_name, day_of_week, start_time, end_time) values ($1,$2,'Data Structures',1,$3,$4)`, [student, term, start, end]);
 }
-const requestOd = (s, e, reason = 'This clashes with my Data Structures lecture.') =>
-  asUser(db, s, async () => (await one(db, 'select public.request_od($1, $2) as id', [e, reason])).id);
+// The pre-event request_od() is retired (migration 19, decision D1).
+// Requests filed before that remain in the database as 'legacy' rows and
+// must stay decidable; these tests create such rows the way they exist.
+async function requestOd(s, e, reason = 'This clashes with my Data Structures lecture.') {
+  const reg = (await one(db, `select id from public.event_registrations where event_id = $1 and student_id = $2 and status = 'registered'`, [e, s])).id;
+  const ev = await one(db, 'select * from public.events where id = $1', [e]);
+  const conflict = (await one(db, 'select public._timetable_conflict(e, $2) as c from public.events e where e.id = $1', [e, s])).c;
+  return (await one(db, `insert into public.od_requests (registration_id, student_id, event_id, reason, conflict_snapshot)
+                         values ($1, $2, $3, $4, $5) returning id`, [reg, s, ev.id, reason, JSON.stringify(conflict.conflicts)])).id;
+}
 
 // ================================================================== OD
-test('OD: a registered student with a real clash can request; reviewers notified; evidence stored', async () => {
+test('OD: the pre-event request_od is retired with a pointer to the per-class claim', async () => {
   await isolated(db, async () => {
     const ctx = await setup(); const s = await makeUser(db);
     await slot(s, ctx.term, '09:00', '11:00');
     const e = await published(ctx, at('10:00'), at('12:00'), { od_eligible: true });
     await registerAs(s, e);
-    const id = await requestOd(s, e);
-    const row = await one(db, 'select status, conflict_snapshot from public.od_requests where id=$1', [id]);
-    assert.equal(row.status, 'pending');
-    assert.equal(row.conflict_snapshot[0].subject, 'Data Structures');
-    assert.equal((await one(db, `select count(*)::int n from public.notifications where recipient_id=$1 and type='od_requested'`, [ctx.dsa])).n, 1);
+    await asUser(db, s, () => expectFail(db, 'select public.request_od($1, $2)', [e, 'This clashes with my Data Structures lecture.'], 'claimed after the event'));
+    assert.equal((await one(db, 'select count(*)::int n from public.od_requests where student_id = $1', [s])).n, 0);
   });
 });
 
-test('OD: refused without registration, for non-OD events, without a clash, or without a timetable', async () => {
-  await isolated(db, async () => {
-    const ctx = await setup();
-    const withClass = await makeUser(db); await slot(withClass, ctx.term, '09:00', '11:00');
-    const noTimetable = await makeUser(db);
-    const odEvent = await published(ctx, at('10:00'), at('12:00'), { od_eligible: true });
-    const notOd = await published(ctx, at('10:00'), at('12:00'), { od_eligible: false });
-    const noClash = await published(ctx, at('13:00'), at('14:00'), { od_eligible: true });
-
-    await asUser(db, withClass, () => expectFail(db, 'select public.request_od($1, $2)', [odEvent, 'Clashes with my DS lecture.'], 'Register for the event'));
-    await registerAs(withClass, notOd);
-    await asUser(db, withClass, () => expectFail(db, 'select public.request_od($1, $2)', [notOd, 'Clashes with my DS lecture.'], 'not OD-eligible'));
-    await registerAs(withClass, noClash);
-    await asUser(db, withClass, () => expectFail(db, 'select public.request_od($1, $2)', [noClash, 'I would like OD anyway.'], 'isn’t needed'));
-    await registerAs(noTimetable, odEvent);
-    await asUser(db, noTimetable, () => expectFail(db, 'select public.request_od($1, $2)', [odEvent, 'Clashes with my classes today.'], 'Add your timetable'));
-  });
-});
-
-test('OD: duplicate active request refused; short reason refused', async () => {
+test('OD (legacy): existing requests keep their snapshot; one active request per registration', async () => {
   await isolated(db, async () => {
     const ctx = await setup(); const s = await makeUser(db);
     await slot(s, ctx.term, '09:00', '11:00');
     const e = await published(ctx, at('10:00'), at('12:00'), { od_eligible: true });
     await registerAs(s, e);
-    await asUser(db, s, () => expectFail(db, 'select public.request_od($1, $2)', [e, 'short'], 'at least 10'));
-    await requestOd(s, e);
-    await asUser(db, s, () => expectFail(db, 'select public.request_od($1, $2)', [e, 'Asking again for the same event.'], 'already have an active'));
+    const od = await requestOd(s, e);
+    const row = await one(db, 'select status, kind, conflict_snapshot from public.od_requests where id=$1', [od]);
+    assert.deepEqual([row.status, row.kind, row.conflict_snapshot[0].subject], ['pending', 'legacy', 'Data Structures']);
+    await expectFail(db, `insert into public.od_requests (registration_id, student_id, event_id, reason) select registration_id, student_id, event_id, reason from public.od_requests where id = $1`, [od], 'od_requests_one_active');
   });
 });
 

@@ -14,7 +14,7 @@ import { friendlyError } from '../../lib/errors';
 import { CONFLICT_LABEL, useCancelRegistration, useMyRegistrations, useRegister } from '../../lib/registration';
 import { RegisterCheckDialog, ScheduleChip, ScheduleCompatibility, blockedByPolicy } from './ScheduleCompatibility';
 import { useFullConflictPolicy, useScheduleCheck, type ScheduleState } from '../../lib/schedule';
-import { OdPanel } from './OdPanel';
+import { OdClaimPanel } from '../od/OdClaimPanel';
 import { useMyAttendance } from '../../lib/od';
 import { BookmarkButton, OdBadge, SampleNotice, StatusBadge, useNow } from './eventUi';
 import { TicketDialog } from './TicketDialog';
@@ -240,7 +240,9 @@ export function EventDetailPage() {
                     </div>
                   ) : <Button variant="ghost" onClick={() => setConfirmCancel(true)}>Cancel registration</Button>)}
                   {event.odEligible && event.lifecycle === 'published' && Date.parse(event.endsAt) > now.getTime() && (
-                    <OdPanel eventId={event.id} eventTitle={event.title} />
+                    <p className="mt-2 rounded-xl border border-terracotta/20 bg-peach/60 px-3 py-2 text-xs text-plum-soft">
+                      <strong className="text-plum">On-Duty:</strong> after the event, claim OD for the specific classes you missed while you were verifiably here (check in <em>and</em> check out at the door).
+                    </p>
                   )}
                 </>
               ) : !canRegister(status) ? (
@@ -260,6 +262,8 @@ export function EventDetailPage() {
               )}
             </div>
             {event.isSample && <p className="mt-4 text-xs text-plum-muted">Sample event: registration is a demo saved on this device only.</p>}
+            {/* After the event: class-specific On-Duty (participants and volunteers). */}
+            {!event.isSample && session && Date.parse(event.endsAt) <= now.getTime() && <OdClaimPanel eventId={event.id} eventTitle={event.title} />}
           </Card>
         </aside>
       </div>

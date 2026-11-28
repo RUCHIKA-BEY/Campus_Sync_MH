@@ -150,3 +150,30 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
 }
+
+/* =====================================================================
+   Formal documents (applications, OD forms): paper look in BOTH themes,
+   and the only thing printed when the page is printed / saved as PDF.
+   ===================================================================== */
+.formal-doc {
+  background: #fff; color: #2b1a1f; border: 1px solid #d6c7c2; border-radius: 6px;
+  box-shadow: 0 12px 28px rgb(74 46 53 / 0.1); padding: 28px; font-size: 13px; line-height: 1.5;
+  color-scheme: light;
+}
+.formal-doc h2 { color: #4a2e35; }
+.formal-doc .doc-muted { color: #75565f; }
+.formal-doc .doc-rule { border-color: #eae3d9; }
+.formal-doc table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.formal-doc th, .formal-doc td { border: 1px solid #d6c7c2; padding: 5px 6px; text-align: left; vertical-align: top; }
+.formal-doc th { background: #f7f3ec; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+@media (max-width: 520px) { .formal-doc { padding: 18px 14px; } }
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; }
+  .print-area .formal-doc { box-shadow: none; border: 0; padding: 0; }
+  .no-print { display: none !important; }
+}

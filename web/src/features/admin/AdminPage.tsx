@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Building2, CalendarRange, ClipboardList, GraduationCap, ScrollText, Search, ShieldCheck, Trash2, UserPlus, Users, UsersRound, FlaskConical, Ticket, Percent } from 'lucide-react';
+import { Building2, CalendarRange, ClipboardList, FileSignature, Landmark, GraduationCap, ScrollText, Search, ShieldCheck, Trash2, UserPlus, Users, UsersRound, FlaskConical, Ticket, Percent } from 'lucide-react';
 import { useAuth } from '../../auth/AuthProvider';
 import { Badge, Button, Card, EmptyState, FormStatus, PageHeader, Select, Skeleton, cx } from '../../components/ui';
 import { StatCard } from '../../components/StatCard';
@@ -10,9 +10,13 @@ import { useToast } from '../../components/Toaster';
 import { isConfigured } from '../../lib/env';
 import { friendlyError } from '../../lib/errors';
 import { ROLE_LABELS, type AppRole } from '../../lib/types';
+import { RoleRequestsTab, ClubApplicationsTab } from './ApplicationsReview';
+import { AppointDialog } from './AppointDialog';
+import { FinanceQueue } from '../budget/BudgetPanels';
+import { OverviewReportCard } from '../reports/ReportButtons';
 import { type ClubWithMembers, useAddClubManager, useAllUsers, useAuditLog, useClubsWithMembers, useRemoveMember, useSetActive, useSetRole } from '../../lib/admin';
 
-type Tab = 'overview' | 'users' | 'clubs' | 'audit';
+type Tab = 'overview' | 'users' | 'role-requests' | 'club-applications' | 'clubs' | 'audit';
 
 export function AdminPage() {
   const [tab, setTab] = useState<Tab>('overview');
@@ -24,12 +28,16 @@ export function AdminPage() {
         <Tabs label="Admin sections" layoutId="admin-tab" value={tab} onChange={setTab} items={[
           { id: 'overview', label: 'Overview', icon: ClipboardList },
           { id: 'users', label: 'Users & roles', icon: Users },
+          { id: 'role-requests', label: 'Role requests', icon: FileSignature },
+          { id: 'club-applications', label: 'Club applications', icon: Landmark },
           { id: 'clubs', label: 'Club leads', icon: UsersRound },
           { id: 'audit', label: 'Audit log', icon: ScrollText },
         ]} />
       </div>
-      {tab === 'overview' && <Overview />}
+      {tab === 'overview' && <><div className="mb-6 grid gap-6 lg:grid-cols-2"><FinanceQueue /><OverviewReportCard /></div><Overview /></>}
       {tab === 'users' && <UsersTab />}
+      {tab === 'role-requests' && <RoleRequestsTab />}
+      {tab === 'club-applications' && <ClubApplicationsTab />}
       {tab === 'clubs' && <ClubsTab />}
       {tab === 'audit' && <AuditTab />}
     </div>
@@ -111,6 +119,7 @@ function UsersTab() {
   const toast = useToast();
   const [q, setQ] = useState('');
   const [roleFilter, setRoleFilter] = useState<AppRole | 'all'>('all');
+  const [appoint, setAppoint] = useState<{ user: { id: string; full_name: string; role: AppRole }; role: AppRole } | null>(null);
   const rows = useMemo(() => (users.data ?? []).filter(u =>
     (roleFilter === 'all' || u.role === roleFilter) &&
     `${u.full_name} ${u.email} ${u.registration_number ?? ''}`.toLowerCase().includes(q.trim().toLowerCase())), [users.data, q, roleFilter]);
@@ -143,10 +152,15 @@ function UsersTab() {
                 </div>
                 <Select aria-label={`Role for ${u.full_name}`} value={u.role} disabled={self || setRole.isPending}
                         title={self ? 'Admins cannot change their own role' : undefined}
-                        onChange={e => setRole.mutate({ userId: u.id, role: e.target.value as AppRole }, {
-                          onSuccess: () => toast(`${u.full_name} is now ${ROLE_LABELS[e.target.value as AppRole]}.`, 'success'),
-                          onError: err => toast(friendlyError(err), 'error'),
-                        })}
+                        onChange={e => {
+                          const role = e.target.value as AppRole;
+                          // DSA and Admin are appointments: reason + office order reference, recorded in the audit log.
+                          if (role === 'dsa' || role === 'admin' || u.role === 'dsa' || u.role === 'admin') { setAppoint({ user: u, role }); return; }
+                          setRole.mutate({ userId: u.id, role }, {
+                            onSuccess: () => toast(`${u.full_name} is now ${ROLE_LABELS[role]}.`, 'success'),
+                            onError: err => toast(friendlyError(err), 'error'),
+                          });
+                        }}
                         className="h-10 min-h-0 w-36 text-sm">
                   {(Object.keys(ROLE_LABELS) as AppRole[]).map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
                 </Select>
@@ -163,6 +177,7 @@ function UsersTab() {
           {rows.length === 0 && <li className="p-8 text-center text-sm text-plum-soft">No users match.</li>}
         </ul>
       )}
+      <AppointDialog target={appoint} onClose={() => setAppoint(null)} />
     </Card>
   );
 }

@@ -1,7 +1,7 @@
 // Personal home for signed-in students. Every number comes from
 // student_dashboard() (one aggregate query, only about the caller).
 import { Link } from 'react-router';
-import { BadgeCheck, Bell, CalendarDays, CalendarCheck2, Compass, Sparkles, Ticket, UsersRound } from 'lucide-react';
+import { BadgeCheck, Bell, CalendarDays, CalendarCheck2, Compass, FileSignature, FolderOpen, HandHeart, Landmark, Sparkles, Ticket, UsersRound } from 'lucide-react';
 import { useAuth } from '../../auth/AuthProvider';
 import { Card, FormStatus, Kicker, buttonClass } from '../../components/ui';
 import { StatCard } from '../../components/StatCard';
@@ -37,7 +37,7 @@ export function StudentHome() {
         {dash.isError ? <FormStatus kind="error">{friendlyError(dash.error)}</FormStatus> : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <StatCard label="Upcoming registrations" value={d?.upcoming_registrations} icon={Ticket} loading={!d} />
-            <StatCard label="On-Duty pending" value={d?.pending_od} icon={BadgeCheck} loading={!d} hint={d ? `${d.approved_od} approved` : undefined} />
+            <Link to="/od" className="rounded-[var(--radius-card)] focus-visible:outline-3"><StatCard label="On-Duty pending" value={d?.pending_od} icon={BadgeCheck} loading={!d} hint={d ? `${d.approved_od} approved · view history` : undefined} /></Link>
             <StatCard label="Events attended" value={d?.events_attended} icon={CalendarCheck2} loading={!d} />
             <StatCard label="Clubs you follow" value={d?.clubs_followed} icon={UsersRound} loading={!d} hint={d ? `of ${d.active_clubs} active clubs` : undefined} />
           </div>
@@ -60,6 +60,22 @@ export function StudentHome() {
             )}
           </div>
         )}
+
+        {/* Formal applications (role requests, new clubs). */}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Link to="/applications/role/new" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 text-sm shadow-soft hover:border-terracotta">
+            <FileSignature className="size-5 shrink-0 text-terracotta" aria-hidden /><span><strong>Request a role</strong><span className="block text-plum-soft">Help run a club’s events</span></span>
+          </Link>
+          <Link to="/applications/club/new" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 text-sm shadow-soft hover:border-terracotta">
+            <Landmark className="size-5 shrink-0 text-terracotta" aria-hidden /><span><strong>Apply to create a club</strong><span className="block text-plum-soft">Propose something new</span></span>
+          </Link>
+          <Link to="/applications" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 text-sm shadow-soft hover:border-terracotta">
+            <FolderOpen className="size-5 shrink-0 text-terracotta" aria-hidden /><span><strong>My applications</strong><span className="block text-plum-soft">Status and printable copies</span></span>
+          </Link>
+          <Link to="/volunteering" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 text-sm shadow-soft hover:border-terracotta">
+            <HandHeart className="size-5 shrink-0 text-terracotta" aria-hidden /><span><strong>My volunteering</strong><span className="block text-plum-soft">Invitations and duties</span></span>
+          </Link>
+        </div>
 
         <Recommendations />
 
